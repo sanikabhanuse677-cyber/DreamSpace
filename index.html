@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interior Architect: Dream Space Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER SCREEN -->
+<div id="loader" class="loader-screen">
+  <div class="loader-bg">
+    <div class="blueprint-grid"></div>
+    <div class="blueprint-lines">
+      <svg class="blueprint-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+        <!-- Room outline -->
+        <rect class="bp-draw bp-room" x="150" y="80" width="500" height="340" fill="none" stroke="rgba(100,180,255,0.6)" stroke-width="2"/>
+        <!-- Door -->
+        <line class="bp-draw bp-door" x1="150" y1="200" x2="150" y2="280" stroke="rgba(100,180,255,0.5)" stroke-width="1.5"/>
+        <path class="bp-draw bp-door-arc" d="M 150 200 Q 190 200 190 240" fill="none" stroke="rgba(100,180,255,0.4)" stroke-width="1"/>
+        <!-- Window -->
+        <line class="bp-draw bp-win" x1="300" y1="80" x2="450" y2="80" stroke="rgba(100,220,255,0.7)" stroke-width="2.5"/>
+        <!-- Furniture outlines -->
+        <rect class="bp-draw bp-furn1" x="180" y="110" width="160" height="100" fill="none" stroke="rgba(100,180,255,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect class="bp-draw bp-furn2" x="480" y="300" width="130" height="90" fill="none" stroke="rgba(100,180,255,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle class="bp-draw bp-furn3" cx="420" cy="250" r="40" fill="none" stroke="rgba(100,200,255,0.35)" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- Dimensions -->
+        <line class="bp-draw bp-dim" x1="150" y1="450" x2="650" y2="450" stroke="rgba(100,180,255,0.3)" stroke-width="1"/>
+        <line class="bp-draw bp-dim" x1="150" y1="445" x2="150" y2="455" stroke="rgba(100,180,255,0.3)" stroke-width="1"/>
+        <line class="bp-draw bp-dim" x1="650" y1="445" x2="650" y2="455" stroke="rgba(100,180,255,0.3)" stroke-width="1"/>
+        <text class="bp-draw bp-text" x="400" y="470" text-anchor="middle" fill="rgba(100,200,255,0.5)" font-size="12" font-family="Space Mono">12.5 m</text>
+        <line class="bp-draw bp-dim" x1="80" y1="80" x2="80" y2="420" stroke="rgba(100,180,255,0.3)" stroke-width="1"/>
+        <text class="bp-draw bp-text" x="55" y="255" text-anchor="middle" fill="rgba(100,200,255,0.5)" font-size="12" font-family="Space Mono" transform="rotate(-90,55,255)">8.5 m</text>
+      </svg>
+    </div>
+  </div>
+  <div class="loader-content">
+    <div class="loader-logo">
+      <div class="loader-icon">⬡</div>
+      <h1 class="loader-title">Interior Architect</h1>
+      <p class="loader-sub">Dream Space Studio</p>
+      <span class="loader-edition">Business Simulation Edition</span>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-status" id="loaderStatus">Initializing studio...</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <span class="nav-icon">⬡</span>
+      <span class="nav-name">Dream Space Studio</span>
+    </div>
+    <div class="nav-center">
+      <div class="stage-breadcrumb" id="stageBreadcrumb"></div>
+    </div>
+    <div class="nav-right">
+      <div class="budget-pill" id="navBudget">
+        <span class="budget-label">Budget</span>
+        <span class="budget-val" id="navBudgetVal">$0</span>
+      </div>
+      <button class="nav-btn" id="helpBtn" title="How to Play">?</button>
+      <div class="bgm-indicator" id="bgmIndicator" title="Background Music Playing">
+        <span class="bgm-bar b1"></span>
+        <span class="bgm-bar b2"></span>
+        <span class="bgm-bar b3"></span>
+        <span class="bgm-bar b4"></span>
+      </div>
+      <button class="nav-btn" id="muteBtn" title="Mute/Unmute">🔊</button>
+      <div class="xp-pill">
+        <span id="navXP">0 XP</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN MENU -->
+  <div id="mainMenu" class="screen active">
+    <div class="menu-bg">
+      <div class="menu-grid"></div>
+    </div>
+    <div class="menu-content">
+      <div class="menu-hero">
+        <div class="menu-badge">SEASON 1</div>
+        <h1 class="menu-title">Interior<br><em>Architect</em></h1>
+        <p class="menu-tagline">Design. Plan. Impress. Grow.</p>
+      </div>
+      <div class="menu-stats" id="menuStats">
+        <div class="stat-card"><span class="stat-num" id="statProjects">0</span><span class="stat-lbl">Projects</span></div>
+        <div class="stat-card"><span class="stat-num" id="statLevel">1</span><span class="stat-lbl">Level</span></div>
+        <div class="stat-card"><span class="stat-num" id="statXP">0</span><span class="stat-lbl">XP</span></div>
+      </div>
+      <div class="menu-actions">
+        <button class="btn-primary btn-xl" id="newProjectBtn">
+          <span class="btn-icon">+</span> New Project
+        </button>
+        <button class="btn-ghost" id="portfolioBtn">📁 Portfolio</button>
+        <button class="btn-ghost" id="menuHelpBtn">📘 How to Play</button>
+      </div>
+      <div class="menu-event" id="menuEvent"></div>
+    </div>
+    <div class="menu-deco">
+      <div class="deco-room">
+        <div class="deco-wall"></div>
+        <div class="deco-floor"></div>
+        <div class="deco-sofa"></div>
+        <div class="deco-plant"></div>
+        <div class="deco-lamp"></div>
+        <div class="deco-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 1: CLIENT BRIEFING -->
+  <div id="stage1" class="screen">
+    <div class="screen-header">
+      <h2>Client Briefing</h2>
+      <p>Review your client's requirements carefully</p>
+    </div>
+    <div class="stage1-layout">
+      <div class="client-card-wrap">
+        <div class="client-card" id="clientCard">
+          <div class="client-avatar" id="clientAvatar"></div>
+          <div class="client-info">
+            <h3 id="clientName">Client Name</h3>
+            <div class="client-type" id="clientType">Type</div>
+          </div>
+          <div class="client-details">
+            <div class="detail-row"><span class="detail-icon">🏠</span><span class="detail-lbl">Room</span><span class="detail-val" id="clientRoom">—</span></div>
+            <div class="detail-row"><span class="detail-icon">💰</span><span class="detail-lbl">Budget</span><span class="detail-val" id="clientBudget">—</span></div>
+            <div class="detail-row"><span class="detail-icon">✨</span><span class="detail-lbl">Style</span><span class="detail-val" id="clientStyle">—</span></div>
+            <div class="detail-row"><span class="detail-icon">📐</span><span class="detail-lbl">Size</span><span class="detail-val" id="clientSize">—</span></div>
+          </div>
+          <div class="client-requirements">
+            <h4>Special Requirements</h4>
+            <div class="req-tags" id="clientReqs"></div>
+          </div>
+          <div class="client-personality" id="clientPersonality"></div>
+          <div class="conflict-warning" id="conflictWarning"></div>
+        </div>
+      </div>
+      <div class="briefing-sidebar">
+        <div class="brief-chat" id="briefChat">
+          <div class="chat-bubble chat-client" id="clientQuote"></div>
+        </div>
+        <div class="difficulty-badge" id="difficultyBadge"></div>
+        <div class="brief-actions">
+          <button class="btn-primary" id="acceptProjectBtn">Accept Project ➜</button>
+          <button class="btn-ghost" id="skipClientBtn">Next Client ↻</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: SPACE ANALYSIS -->
+  <div id="stage2" class="screen">
+    <div class="screen-header">
+      <h2>Space Analysis</h2>
+      <p>Analyze the room layout and identify constraints</p>
+    </div>
+    <div class="stage2-layout">
+      <div class="room-grid-wrap">
+        <div class="room-toolbar">
+          <button class="tool-btn active" data-tool="measure" id="measureTool">📏 Measure</button>
+          <button class="tool-btn" data-tool="mark" id="markTool">🔖 Mark</button>
+          <div class="room-info-mini">
+            <span id="roomDimDisplay">—</span>
+          </div>
+        </div>
+        <div class="room-grid-container" id="roomGridContainer">
+          <canvas id="roomCanvas" width="600" height="450"></canvas>
+          <div class="room-overlay" id="roomOverlay"></div>
+        </div>
+        <div class="room-legend">
+          <span class="legend-item"><span class="leg-box leg-wall"></span>Wall</span>
+          <span class="legend-item"><span class="leg-box leg-door"></span>Door</span>
+          <span class="legend-item"><span class="leg-box leg-window"></span>Window</span>
+          <span class="legend-item"><span class="leg-box leg-space"></span>Open Space</span>
+        </div>
+      </div>
+      <div class="analysis-panel">
+        <h3>Analysis Checklist</h3>
+        <div class="checklist" id="analysisChecklist"></div>
+        <div class="analysis-score-bar">
+          <span>Analysis Progress</span>
+          <div class="score-bar"><div class="score-fill" id="analysisProgress" style="width:0%"></div></div>
+        </div>
+        <button class="btn-primary mt-16" id="stage2NextBtn" disabled>Continue to Mood Board ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: MOOD BOARD -->
+  <div id="stage3" class="screen">
+    <div class="screen-header">
+      <h2>Mood Board Creation</h2>
+      <p>Define the aesthetic direction for your project</p>
+    </div>
+    <div class="stage3-layout">
+      <div class="mood-board" id="moodBoard">
+        <div class="mb-section">
+          <h4>Color Palette</h4>
+          <div class="color-grid" id="colorGrid"></div>
+        </div>
+        <div class="mb-section">
+          <h4>Materials</h4>
+          <div class="material-grid" id="materialGrid"></div>
+        </div>
+        <div class="mb-section">
+          <h4>Style Theme</h4>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+      </div>
+      <div class="mood-panel">
+        <div class="harmony-meter">
+          <h4>Harmony Meter</h4>
+          <div class="harmony-ring">
+            <svg viewBox="0 0 120 120" class="harmony-svg">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="url(#harmGrad)" stroke-width="10" 
+                stroke-dasharray="314" stroke-dashoffset="314" id="harmonyCircle" stroke-linecap="round"
+                transform="rotate(-90 60 60)"/>
+              <defs>
+                <linearGradient id="harmGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ff6b6b"/>
+                  <stop offset="50%" stop-color="#ffd93d"/>
+                  <stop offset="100%" stop-color="#6bcb77"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="harmony-val" id="harmonyVal">0%</div>
+          </div>
+          <div class="harmony-label" id="harmonyLabel">Select items to score</div>
+        </div>
+        <div class="mood-preview" id="moodPreview">
+          <div class="preview-label">Preview</div>
+          <div class="preview-swatch" id="previewSwatch"></div>
+        </div>
+        <div class="client-match">
+          <h4>Client Match</h4>
+          <div class="match-bar"><div class="match-fill" id="clientMatchFill" style="width:0%"></div></div>
+          <span class="match-pct" id="clientMatchPct">0%</span>
+        </div>
+        <button class="btn-primary mt-16" id="stage3NextBtn" disabled>Proceed to Layout ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4: LAYOUT PLANNING -->
+  <div id="stage4" class="screen">
+    <div class="screen-header">
+      <h2>Layout Planning</h2>
+      <p>Drag and drop furniture to design the perfect layout</p>
+    </div>
+    <div class="stage4-layout">
+      <div class="furniture-palette">
+        <h4>Furniture Library</h4>
+        <div class="furniture-list" id="furnitureList"></div>
+      </div>
+      <div class="layout-canvas-wrap">
+        <div class="layout-toolbar">
+          <button class="tool-btn" id="rotateBtn">↻ Rotate</button>
+          <button class="tool-btn" id="deleteItemBtn">🗑 Remove</button>
+          <button class="tool-btn" id="clearLayoutBtn">✕ Clear</button>
+          <span class="space-meter" id="spaceMeter">Space: 100%</span>
+        </div>
+        <div class="layout-canvas" id="layoutCanvas">
+          <div class="grid-overlay" id="gridOverlay"></div>
+          <div class="placed-items" id="placedItems"></div>
+          <div class="walking-paths" id="walkingPaths"></div>
+        </div>
+        <div class="layout-hints" id="layoutHints"></div>
+      </div>
+      <div class="layout-panel">
+        <h4>Budget Tracker</h4>
+        <div class="budget-display">
+          <div class="budget-ring">
+            <svg viewBox="0 0 100 100" class="budget-svg">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#6bcb77" stroke-width="8"
+                stroke-dasharray="251" stroke-dashoffset="251" id="budgetCircle" stroke-linecap="round"
+                transform="rotate(-90 50 50)"/>
+            </svg>
+            <div class="budget-center">
+              <div class="budget-spent" id="budgetSpent">$0</div>
+              <div class="budget-of">of</div>
+              <div class="budget-total" id="budgetTotal">$0</div>
+            </div>
+          </div>
+          <div class="budget-warning" id="budgetWarning"></div>
+        </div>
+        <div class="placed-list" id="placedList"></div>
+        <button class="btn-primary mt-16" id="stage4NextBtn">Apply Lighting ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5+6: LIGHTING & AMBIENCE -->
+  <div id="stage6" class="screen">
+    <div class="screen-header">
+      <h2>Lighting & Ambience</h2>
+      <p>Set the perfect atmosphere for your design</p>
+    </div>
+    <div class="stage6-layout">
+      <div class="room-preview-wrap">
+        <div class="room-preview-3d" id="roomPreview3d">
+          <div class="rp-wall-back" id="rpWallBack"></div>
+          <div class="rp-wall-left"></div>
+          <div class="rp-floor" id="rpFloor"></div>
+          <div class="rp-window" id="rpWindow">
+            <div class="rp-window-light" id="rpWindowLight"></div>
+          </div>
+          <div class="rp-furniture-preview" id="rpFurniturePreview"></div>
+          <div class="rp-light-overlay" id="rpLightOverlay"></div>
+          <div class="rp-sun" id="rpSun">☀️</div>
+          <div class="rp-moon" id="rpMoon">🌙</div>
+        </div>
+        <div class="preview-mode-btns">
+          <button class="mode-btn active" id="dayBtn">☀️ Day</button>
+          <button class="mode-btn" id="nightBtn">🌙 Night</button>
+        </div>
+      </div>
+      <div class="lighting-controls">
+        <div class="light-control">
+          <label>Brightness</label>
+          <input type="range" id="brightnessSlider" min="0" max="100" value="70" class="styled-range">
+          <span id="brightnessVal">70%</span>
+        </div>
+        <div class="light-control">
+          <label>Warmth <span class="temp-cool">Cool</span> → <span class="temp-warm">Warm</span></label>
+          <input type="range" id="warmthSlider" min="0" max="100" value="50" class="styled-range warm-range">
+          <span id="warmthVal">Neutral</span>
+        </div>
+        <div class="light-control">
+          <label>Ambient Light</label>
+          <div class="light-presets" id="lightPresets">
+            <button class="light-preset active" data-preset="natural">Natural</button>
+            <button class="light-preset" data-preset="dramatic">Dramatic</button>
+            <button class="light-preset" data-preset="cozy">Cozy</button>
+            <button class="light-preset" data-preset="bright">Bright</button>
+          </div>
+        </div>
+        <div class="ambience-score">
+          <h4>Ambience Score</h4>
+          <div class="amb-score-bar"><div class="amb-score-fill" id="ambienceScoreFill" style="width:50%"></div></div>
+          <span id="ambienceScoreVal">50 / 100</span>
+        </div>
+        <button class="btn-primary mt-24" id="stage6NextBtn">Get Client Feedback ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 7: CLIENT FEEDBACK -->
+  <div id="stage7" class="screen">
+    <div class="screen-header">
+      <h2>Client Feedback</h2>
+      <p>Your client reviews the design</p>
+    </div>
+    <div class="stage7-layout">
+      <div class="feedback-scene">
+        <div class="client-avatar-big" id="feedbackAvatar"></div>
+        <div class="feedback-bubbles" id="feedbackBubbles"></div>
+      </div>
+      <div class="feedback-panel">
+        <h3>Feedback Summary</h3>
+        <div class="feedback-items" id="feedbackItems"></div>
+        <div class="satisfaction-meter">
+          <h4>Client Satisfaction</h4>
+          <div class="sat-bar"><div class="sat-fill" id="satFill" style="width:0%"></div></div>
+          <span id="satPct">0%</span>
+        </div>
+        <div class="feedback-actions">
+          <button class="btn-ghost" id="redesignBtn">↩ Redesign</button>
+          <button class="btn-primary" id="submitDesignBtn">Submit Design ➜</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 8: FINAL REVEAL -->
+  <div id="stage8" class="screen">
+    <div class="screen-header">
+      <h2>Final Reveal</h2>
+      <p>The transformation is complete</p>
+    </div>
+    <div class="reveal-layout">
+      <div class="reveal-comparison">
+        <div class="reveal-before">
+          <div class="reveal-label">Before</div>
+          <div class="reveal-room before-room" id="beforeRoom"></div>
+        </div>
+        <div class="reveal-divider">
+          <div class="reveal-arrow">→</div>
+        </div>
+        <div class="reveal-after">
+          <div class="reveal-label">After</div>
+          <div class="reveal-room after-room" id="afterRoom">
+            <div class="after-glow"></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-stats" id="revealStats"></div>
+      <button class="btn-primary btn-xl" id="seeScoreBtn">See Final Score ➜</button>
+    </div>
+  </div>
+
+  <!-- STAGE 9: SCORING -->
+  <div id="stage9" class="screen">
+    <div class="screen-header">
+      <h2>Project Score</h2>
+      <p>Your performance on this project</p>
+    </div>
+    <div class="score-layout">
+      <div class="score-card-big">
+        <div class="score-total-ring">
+          <svg viewBox="0 0 200 200" class="score-svg">
+            <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="url(#scoreGrad)" stroke-width="14"
+              stroke-dasharray="534" stroke-dashoffset="534" id="scoreCircle" stroke-linecap="round"
+              transform="rotate(-90 100 100)"/>
+            <defs>
+              <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd93d"/>
+                <stop offset="100%" stop-color="#6bcb77"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-total-val">
+            <div class="score-num" id="scoreTotalNum">0</div>
+            <div class="score-max">/100</div>
+          </div>
+        </div>
+        <div class="score-grade" id="scoreGrade">—</div>
+        <div class="score-review" id="scoreReview"></div>
+      </div>
+      <div class="score-breakdown">
+        <div class="score-item" id="scoreBudgetItem">
+          <span class="score-item-icon">💰</span>
+          <span class="score-item-lbl">Budget Control</span>
+          <div class="score-item-bar"><div class="score-item-fill" id="scoreBudgetFill"></div></div>
+          <span class="score-item-val" id="scoreBudgetVal">0</span>
+        </div>
+        <div class="score-item" id="scoreSpaceItem">
+          <span class="score-item-icon">📐</span>
+          <span class="score-item-lbl">Space Efficiency</span>
+          <div class="score-item-bar"><div class="score-item-fill" id="scoreSpaceFill"></div></div>
+          <span class="score-item-val" id="scoreSpaceVal">0</span>
+        </div>
+        <div class="score-item" id="scoreAesthetic">
+          <span class="score-item-icon">🎨</span>
+          <span class="score-item-lbl">Aesthetic Harmony</span>
+          <div class="score-item-bar"><div class="score-item-fill" id="scoreAestheticFill"></div></div>
+          <span class="score-item-val" id="scoreAestheticVal">0</span>
+        </div>
+        <div class="score-item" id="scoreSatItem">
+          <span class="score-item-icon">⭐</span>
+          <span class="score-item-lbl">Client Satisfaction</span>
+          <div class="score-item-bar"><div class="score-item-fill" id="scoreSatFill"></div></div>
+          <span class="score-item-val" id="scoreSatVal">0</span>
+        </div>
+      </div>
+      <div class="score-xp" id="scoreXP"></div>
+      <div class="score-unlocks" id="scoreUnlocks"></div>
+      <button class="btn-primary btn-xl" id="finishProjectBtn">Save to Portfolio ✓</button>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div id="portfolio" class="screen">
+    <div class="screen-header">
+      <h2>Your Portfolio</h2>
+      <p>Completed projects and achievements</p>
+      <button class="btn-ghost back-btn" id="portfolioBackBtn">← Back</button>
+    </div>
+    <div class="portfolio-layout">
+      <div class="portfolio-grid" id="portfolioGrid">
+        <div class="portfolio-empty" id="portfolioEmpty">
+          <div class="empty-icon">📁</div>
+          <p>No projects yet. Start designing!</p>
+        </div>
+      </div>
+      <div class="portfolio-sidebar">
+        <div class="studio-stats">
+          <h3>Studio Stats</h3>
+          <div class="studio-stat"><span>Total Projects</span><span id="portTotalProjects">0</span></div>
+          <div class="studio-stat"><span>Average Score</span><span id="portAvgScore">—</span></div>
+          <div class="studio-stat"><span>Total Earned</span><span id="portTotalEarned">$0</span></div>
+          <div class="studio-stat"><span>Studio Level</span><span id="portLevel">1</span></div>
+        </div>
+        <div class="achievements" id="achievements">
+          <h3>Achievements</h3>
+          <div id="achievementList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="helpModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" id="closeHelp">✕</button>
+      <h2>How to Play</h2>
+      <div class="guide-steps">
+        <div class="guide-step"><div class="gs-num">1</div><div class="gs-content"><h4>Client Briefing</h4><p>Review your client's requirements: room type, budget, style preferences, and special needs. Accept the project to begin.</p></div></div>
+        <div class="guide-step"><div class="gs-num">2</div><div class="gs-content"><h4>Space Analysis</h4><p>Examine the room layout on a top-down grid. Check walls, doors, and windows. Complete the analysis checklist to continue.</p></div></div>
+        <div class="guide-step"><div class="gs-num">3</div><div class="gs-content"><h4>Mood Board</h4><p>Select colors, materials, and style themes. Aim for high Harmony Meter score by matching complementary choices and the client's style.</p></div></div>
+        <div class="guide-step"><div class="gs-num">4</div><div class="gs-content"><h4>Layout Planning</h4><p>Drag furniture from the palette onto the room grid. Keep walking paths clear, avoid overlaps, and stay within budget!</p></div></div>
+        <div class="guide-step"><div class="gs-num">5</div><div class="gs-content"><h4>Lighting & Ambience</h4><p>Adjust brightness, warmth, and lighting presets. Toggle day/night mode and find the perfect atmosphere for the space.</p></div></div>
+        <div class="guide-step"><div class="gs-num">6</div><div class="gs-content"><h4>Client Feedback</h4><p>Your client reviews the design and gives feedback. You can redesign or submit for the final reveal.</p></div></div>
+        <div class="guide-step"><div class="gs-num">7</div><div class="gs-content"><h4>Scoring</h4><p>Earn points for budget control, space efficiency, aesthetic harmony, and client satisfaction. High scores unlock new items!</p></div></div>
+      </div>
+      <div class="guide-tip">💡 <strong>Tip:</strong> Match your mood board choices to the client's style for bonus satisfaction points!</div>
+      <button class="btn-primary" id="closeHelpBtn">Got it! Let's Design</button>
+    </div>
+  </div>
+
+  <!-- RANDOM EVENT MODAL -->
+  <div id="eventModal" class="modal-overlay hidden">
+    <div class="modal-box event-modal">
+      <div class="event-icon" id="eventIcon">⚡</div>
+      <h3 id="eventTitle">Event!</h3>
+      <p id="eventDesc"></p>
+      <button class="btn-primary" id="closeEvent">Continue</button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
